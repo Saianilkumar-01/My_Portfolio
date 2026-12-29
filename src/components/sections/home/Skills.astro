@@ -1,0 +1,28 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Dropdown from "../../elements/Dropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// data
+import { skillCategories } from "../../../data/portfolio";
+---
+
+<Container variant={'md'} id="skills" class="animate-fade-up">
+    <Heading tagName="h2" tagSize="h2" class="text-center">Technical Skills</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900 bg-base-100/50">
+            {
+                skillCategories.map((skill, index) => (
+                    <Dropdown
+                        title={`${index + 1}. ${skill.category}`}
+                        text={skill.summary}
+                        items={skill.items}
+                    />
+                ))
+            }
+        </Container>
+        <ContainerBottom />
+    </div>
+</Container>

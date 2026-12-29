@@ -1,0 +1,102 @@
+---
+// layout
+import Layout from "../../layouts/Layout.astro";
+
+// components
+import Heading from "../../components/elements/Heading.astro";
+import Container from "../../components/elements/Container.astro";
+import ContainerBottom from "../../components/elements/ContainerBottom.astro";
+import Text from "../../components/elements/Text.astro";
+import Link from "../../components/elements/Link.astro";
+import Work from "../../components/elements/Work.astro";
+import Pagination from "../../components/sections/works/Pagination.astro";
+
+// data
+import { personalInfo } from "../../data/portfolio";
+
+// routing
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+
+export const getStaticPaths = (async ({ paginate }) => {
+    const projects = await getCollection("projects", ({ data }) => !data.isDraft);
+    if (projects.length === 0) {
+        return [
+            {
+                params: { page: undefined },
+                props: {
+                    page: {
+                        data: [],
+                        currentPage: 1,
+                        lastPage: 1,
+                        url: { prev: undefined, next: undefined },
+                    },
+                },
+            },
+        ];
+    }
+    return paginate(projects, { pageSize: 6 });
+}) satisfies GetStaticPaths;
+
+// props
+const { page } = Astro.props;
+---
+
+<Layout
+    title={page.currentPage > 1 ? `Projects - Page ${page.currentPage}` : "Projects"}
+    description={`AI/ML, Generative AI, and Data Science projects by ${personalInfo.name}.`}
+>
+    <Container variant={'lg'} class="animate-fade-up">
+        <div class="flex flex-col gap-4 items-center text-center">
+            <Heading tagName="h1" tagSize="h1">Projects</Heading>
+            <Text variant={'sm'} class="text-base-800 max-w-2xl">
+                Generative AI, Machine Learning, and Data Science builds — structured with full architecture, features, tech stacks, screenshots, and repository links.
+            </Text>
+        </div>
+
+        {
+            page.data.length > 0 ? (
+                <>
+                    <Container class="grid lg:grid-cols-2 grid-cols-1 gap-24">
+                        {page.data.map((project) => (
+                            <Work
+                                slug={project.data.slug}
+                                featuredImage={project.data.featuredImage}
+                                title={project.data.title}
+                                category={project.data.category}
+                                year={project.data.year}
+                                techStack={project.data.techStack}
+                            />
+                        ))}
+                    </Container>
+                    {(page.url.prev || page.url.next) && (
+                        <div class="flex flex-row gap-2">
+                            <Pagination prev={page.url.prev} />
+                            <Pagination next={page.url.next} />
+                        </div>
+                    )}
+                </>
+            ) : (
+                <div class="flex flex-col gap-4 w-full">
+                    <div class="p-8 border-3 border-base-900 bg-base-100/60 flex flex-col gap-6 items-center text-center">
+                        <Text variant={'xl'} class="text-base-900 uppercase">
+                            Projects Archive Ready
+                        </Text>
+                        <Text variant={'sm'} class="text-base-800 max-w-2xl">
+                            No projects are published yet. Upcoming Generative AI, Machine Learning, and Data Science projects will appear here in the next version.
+                        </Text>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <Link variant={'button'} href={personalInfo.github} newWindow={true}>
+                                View GitHub Profile
+                            </Link>
+                            <Link variant={'button'} href="/">
+                                Back to Home
+                            </Link>
+                        </div>
+                    </div>
+                    <ContainerBottom />
+                </div>
+            )
+        }
+    </Container>
+</Layout>

@@ -1,0 +1,43 @@
+---
+// components
+import Container from "../elements/Container.astro";
+import Heading from "../elements/Heading.astro";
+import Text from "../elements/Text.astro";
+import Link from "../elements/Link.astro";
+
+// data
+import { navigationLinks, personalInfo, socialLinks } from "../../data/portfolio";
+
+const currentYear = new Date().getFullYear();
+---
+
+<Container variant={'xl'} class="mt-32 pb-8">
+    <div class="flex flex-col gap-10 md:flex-row">
+        <div class="flex-1 md:text-left text-center">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900 mb-5">Profiles</Heading>
+            <ul class="flex flex-col gap-1">
+                {
+                    socialLinks.map((social) => (
+                        <li><Link variant={'nav'} href={social.href} newWindow={true}>{social.title}</Link></li>
+                    ))
+                }
+            </ul>
+        </div>
+        <div class="flex-1 md:text-right text-center">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900 mb-5">Navigation</Heading>
+            <ul class="flex flex-col gap-1">
+                {
+                    navigationLinks.map((navLink) => (
+                        <li><Link variant={'nav'} href={navLink.href}>{navLink.title}</Link></li>
+                    ))
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="flex flex-col gap-2 text-center pt-6 border-t border-base-900/20">
+        <Text variant={'sm'} class="text-base-900">{personalInfo.name} &copy; {currentYear} All Rights Reserved</Text>
+        <Text variant={'xsm'} class="text-base-700">
+            {personalInfo.title} &bull; {personalInfo.location}
+        </Text>
+    </div>
+</Container>

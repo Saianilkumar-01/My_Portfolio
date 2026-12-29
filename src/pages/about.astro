@@ -1,0 +1,23 @@
+---
+// layout
+import Layout from "../layouts/Layout.astro";
+
+// components
+import Intro from "../components/sections/about/Intro.astro";
+import Education from "../components/sections/about/Education.astro";
+import CompetitiveProgramming from "../components/sections/home/CompetitiveProgramming.astro";
+import CertificationsLeadership from "../components/sections/home/CertificationsLeadership.astro";
+
+// data
+import { personalInfo } from "../data/portfolio";
+---
+
+<Layout
+    title="About"
+    description={`About ${personalInfo.name} — ${personalInfo.title}, Education, Certifications, Competitive Programming, and Leadership.`}
+>
+    <Intro />
+    <Education />
+    <CompetitiveProgramming />
+    <CertificationsLeadership />
+</Layout>

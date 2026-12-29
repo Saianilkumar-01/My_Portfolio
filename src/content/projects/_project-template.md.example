@@ -1,0 +1,27 @@
+---
+# Rename this file to `<your-project-slug>.md` inside `src/content/projects/`
+# and remove `_project-template.md.example` suffix to publish a project.
+title: "Example AI Project"
+slug: "example-ai-project"
+category: "Generative AI" # Options: "Generative AI" | "AI / Machine Learning" | "Data Science" | "Deep Learning" | "Algorithms & Systems"
+year: "2026"
+description: "Concise summary of the problem solved, model/pipeline built, and measurable results."
+techStack:
+  - "Python"
+  - "PyTorch"
+  - "LangChain"
+features:
+  - "Key capability or pipeline feature 1"
+  - "Key capability or pipeline feature 2"
+architecture: "Briefly describe the model pipeline, data flow, retrieval/inference steps, or evaluation setup."
+# featuredImage: "./images/example-ai-project/cover.jpg"
+# screenshots:
+#   - "./images/example-ai-project/screen-1.jpg"
+#   - "./images/example-ai-project/screen-2.jpg"
+# githubUrl: "https://github.com/Saianilkumar-01/your-repo"
+# liveDemoUrl: "https://your-demo-link.com"
+isFeatured: true
+isDraft: false
+---
+
+Write extended technical notes, dataset details, evaluation metrics, and lessons learned here in Markdown.

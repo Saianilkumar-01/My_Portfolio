@@ -1,0 +1,19 @@
+---
+// layout
+import Layout from "../layouts/Layout.astro";
+
+// components
+import Intro from "../components/sections/contact/Intro.astro";
+import ContactDetails from "../components/sections/contact/ContactDetails.astro";
+
+// data
+import { personalInfo } from "../data/portfolio";
+---
+
+<Layout
+    title="Contact"
+    description={`Contact ${personalInfo.name} — Email, LinkedIn, GitHub, and location in ${personalInfo.location}.`}
+>
+    <Intro />
+    <ContactDetails />
+</Layout>

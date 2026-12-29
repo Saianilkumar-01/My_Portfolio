@@ -1,0 +1,29 @@
+---
+// layout
+import Layout from '../layouts/Layout.astro';
+
+// components
+import Hero from '../components/sections/home/Hero.astro';
+import SelectedWorks from '../components/sections/home/SelectedWorks.astro';
+import Skills from '../components/sections/home/Skills.astro';
+import About from '../components/sections/home/About.astro';
+import CompetitiveProgramming from '../components/sections/home/CompetitiveProgramming.astro';
+import CertificationsLeadership from '../components/sections/home/CertificationsLeadership.astro';
+import ContactCta from '../components/sections/home/ContactCta.astro';
+
+// data
+import { siteMeta } from '../data/portfolio';
+---
+
+<Layout
+    title="Home"
+    description={siteMeta.description}
+>
+    <Hero />
+    <SelectedWorks />
+    <Skills />
+    <About />
+    <CompetitiveProgramming />
+    <CertificationsLeadership />
+    <ContactCta />
+</Layout>

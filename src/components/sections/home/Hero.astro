@@ -1,0 +1,70 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Text from "../../elements/Text.astro";
+import Heading from "../../elements/Heading.astro";
+import ImageContainer from "../../elements/ImageContainer.astro";
+import Link from "../../elements/Link.astro";
+
+// assets
+import profilePlaceholder from "../../../assets/images/profile-placeholder.svg";
+
+// data
+import { heroContent, personalInfo } from "../../../data/portfolio";
+---
+
+<Container variant={"xl"} class="flex flex-col gap-8 min-h-[calc(100vh-8rem)] justify-center animate-fade-up">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <span class="inline-flex items-center gap-3 px-4 py-1.5 border-2 border-base-900 bg-base-100/80 font-mono text-12 uppercase tracking-widest text-base-900">
+            <span class="w-2.5 h-2.5 rounded-full bg-base-900 animate-pulse" aria-hidden="true"></span>
+            {personalInfo.openToWorkBadge}
+        </span>
+        <Text variant={'xsm'} class="text-base-700 uppercase tracking-wider">
+            {personalInfo.location} &bull; Class of {personalInfo.graduationYear} &bull; CGPA {personalInfo.cgpa}
+        </Text>
+    </div>
+
+    <div class="flex md:flex-row flex-col gap-10 items-start">
+        <div class="md:flex-2 min-w-0 flex flex-col items-start gap-6 w-full">
+            <Heading tagName="h1" tagSize="hero" class="leading-[0.95]">
+                {personalInfo.name}
+            </Heading>
+            <Text variant={'lg'} class="text-base-800 tracking-wide uppercase">
+                {personalInfo.title}
+            </Text>
+            <Text variant={'sm'} class="text-base-800 max-w-2xl">
+                {heroContent.intro}
+            </Text>
+
+            <div class="flex flex-wrap gap-4 pt-2">
+                <Link
+                    variant={'button'}
+                    href={heroContent.primaryCta.href}
+                    download={heroContent.primaryCta.download}
+                >
+                    {heroContent.primaryCta.label}
+                </Link>
+                <Link variant={'button'} href={heroContent.secondaryCta.href}>
+                    {heroContent.secondaryCta.label}
+                </Link>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 pt-1">
+                <Link variant={'nav'} href={personalInfo.github} newWindow={true}>
+                    GitHub
+                </Link>
+                <Link variant={'nav'} href={personalInfo.linkedin} newWindow={true}>
+                    LinkedIn
+                </Link>
+            </div>
+        </div>
+
+        <div class="w-full md:h-[500px] h-[380px] md:flex-1">
+            <ImageContainer
+                src={profilePlaceholder}
+                alt={`${personalInfo.name} profile portrait`}
+                grayscale={false}
+            />
+        </div>
+    </div>
+</Container>

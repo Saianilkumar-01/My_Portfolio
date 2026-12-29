@@ -1,0 +1,37 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import Link from "../../elements/Link.astro";
+
+// data
+import { contactContent, personalInfo } from "../../../data/portfolio";
+---
+
+<Container variant={'md'} id="contact" class="items-center text-center animate-fade-up">
+    <Heading tagName="h2" tagSize="h2">Get In Touch</Heading>
+    <Text variant={'xl'} class="text-base-900">{contactContent.headline}</Text>
+    <Text variant={'sm'} class="text-base-800 max-w-2xl">{contactContent.intro}</Text>
+
+    <div class="flex flex-wrap justify-center gap-4">
+        <Link variant={'button'} href={contactContent.ctaHref}>
+            {contactContent.ctaLabel}
+        </Link>
+        <Link variant={'button'} href="/contact">
+            Contact Details
+        </Link>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-6 pt-2">
+        <Link variant={'inline'} href={`mailto:${personalInfo.email}`}>
+            {personalInfo.email}
+        </Link>
+        <Link variant={'inline'} href={personalInfo.github} newWindow={true}>
+            GitHub
+        </Link>
+        <Link variant={'inline'} href={personalInfo.linkedin} newWindow={true}>
+            LinkedIn
+        </Link>
+    </div>
+</Container>
