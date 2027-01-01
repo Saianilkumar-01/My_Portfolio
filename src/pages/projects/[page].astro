@@ -1,151 +1,154 @@
 ---
-// Layout
 import Layout from "../../layouts/Layout.astro";
-
-// Styling
 import "../../styles/markdown.css";
-
-// Components
-import Container from "../../components/elements/Container.astro";
-import ContainerBottom from "../../components/elements/ContainerBottom.astro";
-import Heading from "../../components/elements/Heading.astro";
-import Text from "../../components/elements/Text.astro";
-import ImageContainer from "../../components/elements/ImageContainer.astro";
-import Link from "../../components/elements/Link.astro";
-
-// Routing
+import { Image } from "astro:assets";
 import type { GetStaticPaths } from "astro";
 import { render, getCollection } from "astro:content";
 
 export const getStaticPaths = (async () => {
-    const projects = await getCollection("projects", ({ data }) => !data.isDraft);
-    return projects.map((project) => ({
-        params: {
-            page: project.data.slug,
-        },
-        props: {
-            project,
-        },
-    }));
+  const projects = await getCollection("projects", ({ data }) => !data.isDraft);
+  return projects.map((project) => ({
+    params: {
+      page: project.data.slug,
+    },
+    props: {
+      project,
+    },
+  }));
 }) satisfies GetStaticPaths;
 
-// props
 const { project } = Astro.props;
 const { Content } = await render(project);
 const {
-    title,
-    category,
-    year,
-    description,
-    techStack,
-    features,
-    architecture,
-    featuredImage,
-    screenshots,
-    githubUrl,
-    liveDemoUrl,
+  title,
+  category,
+  year,
+  description,
+  techStack,
+  features,
+  architecture,
+  featuredImage,
+  screenshots,
+  githubUrl,
+  liveDemoUrl,
 } = project.data;
-
-const details = [
-    { heading: "Category", text: category },
-    { heading: "Year", text: year },
-    { heading: "Stack", text: techStack.join(", ") },
-];
 ---
 
-<Layout
-    title={`Project - ${title}`}
-    description={description}
->
-    <Container variant={'xl'} aria-label="Project Details" class="items-center animate-fade-up">
-        <Heading tagName="h1" tagSize="h1" class="text-center">{title}</Heading>
+<Layout title={title} description={description}>
+  <article class="mx-auto max-w-4xl px-5 pt-16 pb-16 sm:px-8 sm:pt-20 flex flex-col gap-10">
+    <header class="flex flex-col gap-4">
+      <div class="flex items-center gap-3 text-sm text-muted">
+        <span class="font-medium text-accent-light">{category}</span>
+        <span>&middot;</span>
+        <span>{year}</span>
+      </div>
 
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-text">
+        {title}
+      </h1>
+
+      <p class="text-base sm:text-lg leading-relaxed text-muted">
+        {description}
+      </p>
+
+      <ul class="flex flex-wrap gap-2 pt-1">
         {
-            featuredImage && (
-                <div class="w-full md:h-[600px] h-[300px]">
-                    <ImageContainer src={featuredImage} alt={title} grayscale={false} />
-                </div>
-            )
+          techStack.map((tech) => (
+            <li class="font-mono text-xs rounded-md border border-border bg-surface px-2.5 py-1 text-muted">
+              {tech}
+            </li>
+          ))
         }
+      </ul>
 
-        <div class="grid md:grid-cols-3 grid-cols-1 gap-7 w-full">
-            {
-                details.map((detail) => (
-                    <div class="text-center border-2 border-base-900 p-4 bg-base-100/50">
-                        <Heading tagName="h2" tagSize="h5" class="mb-2">{detail.heading}</Heading>
-                        <Text variant={'sm'} class="text-base-900">{detail.text}</Text>
-                    </div>
-                ))
-            }
+      {
+        (githubUrl || liveDemoUrl) && (
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+              >
+                GitHub Repository
+              </a>
+            )}
+            {liveDemoUrl && (
+              <a
+                href={liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium text-text hover:border-accent/60 hover:text-accent-light transition-colors"
+              >
+                Live Demo
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    {
+      featuredImage && (
+        <div class="overflow-hidden rounded-xl border border-border bg-surface">
+          <Image src={featuredImage} alt={title} width={1200} class="w-full h-auto object-cover" />
         </div>
+      )
+    }
 
-        {
-            (githubUrl || liveDemoUrl) && (
-                <div class="flex flex-wrap justify-center gap-4">
-                    {githubUrl && (
-                        <Link variant={'button'} href={githubUrl} newWindow={true}>
-                            GitHub Repository
-                        </Link>
-                    )}
-                    {liveDemoUrl && (
-                        <Link variant={'button'} href={liveDemoUrl} newWindow={true}>
-                            Live Demo
-                        </Link>
-                    )}
-                </div>
-            )
-        }
-
-        <div class="md:max-w-3xl text-base-900">
-            <Text variant={'xl'}>{description}</Text>
+    {
+      (features.length > 0 || architecture) && (
+        <div class="rounded-xl border border-border bg-surface p-6 flex flex-col gap-6">
+          {features.length > 0 && (
+            <div class="flex flex-col gap-3">
+              <h2 class="text-lg font-semibold text-text">Key Features</h2>
+              <ul class="list-disc pl-5 flex flex-col gap-2 text-sm text-muted leading-relaxed">
+                {features.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {architecture && (
+            <div class="flex flex-col gap-2">
+              <h2 class="text-lg font-semibold text-text">Architecture</h2>
+              <p class="text-sm text-muted leading-relaxed">{architecture}</p>
+            </div>
+          )}
         </div>
+      )
+    }
 
-        {
-            (features.length > 0 || architecture) && (
-                <div class="w-full md:max-w-3xl flex flex-col gap-4">
-                    <div class="p-6 border-3 border-base-900 bg-base-100/50 flex flex-col gap-6">
-                        {
-                            features.length > 0 && (
-                                <div class="flex flex-col gap-3">
-                                    <Heading tagName="h2" tagSize="h4">Key Features</Heading>
-                                    <ul class="flex flex-col gap-2 list-disc list-inside font-mono text-16/8 text-base-900">
-                                        {features.map((feat) => (
-                                            <li>{feat}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )
-                        }
-                        {
-                            architecture && (
-                                <div class="flex flex-col gap-3">
-                                    <Heading tagName="h2" tagSize="h4">Architecture</Heading>
-                                    <Text variant={'sm'} class="text-base-900">{architecture}</Text>
-                                </div>
-                            )
-                        }
-                    </div>
-                    <ContainerBottom />
-                </div>
-            )
-        }
+    {
+      screenshots.length > 0 && (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {screenshots.map((shot, idx) => (
+            <div class="overflow-hidden rounded-xl border border-border bg-surface">
+              <Image
+                src={shot}
+                alt={`${title} screenshot ${idx + 1}`}
+                width={800}
+                loading="lazy"
+                class="w-full h-auto object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      )
+    }
 
-        {
-            screenshots.length > 0 && (
-                <div class="grid md:grid-cols-2 grid-cols-1 gap-7 w-full">
-                    {screenshots.map((shot, idx) => (
-                        <div class="w-full md:h-[420px] h-[280px]">
-                            <ImageContainer src={shot} alt={`${title} screenshot ${idx + 1}`} grayscale={false} />
-                        </div>
-                    ))}
-                </div>
-            )
-        }
+    <div class="markdown-content">
+      <Content />
+    </div>
 
-        <article class="markdown-content md:max-w-3xl flex flex-col gap-4 w-full">
-            <Content />
-        </article>
-
-        <Link variant={'button'} href="/projects">All Projects</Link>
-    </Container>
+    <div class="pt-4 border-t border-border/70">
+      <a
+        href="/projects"
+        class="text-sm font-medium text-accent-light hover:underline underline-offset-4"
+      >
+        &larr; All Projects
+      </a>
+    </div>
+  </article>
 </Layout>

@@ -1,0 +1,108 @@
+---
+import { achievements } from "../../../data/portfolio";
+---
+
+<section id="achievements" class="mx-auto max-w-5xl px-5 py-16 sm:px-8 border-t border-border/70">
+  <div class="flex flex-col gap-2 mb-8">
+    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text">
+      {achievements.title}
+    </h2>
+    <p class="text-sm text-muted max-w-2xl">
+      {achievements.subtitle}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    {
+      achievements.stats.map((stat) => (
+        <div class="spotlight-card rounded-xl border border-border bg-surface p-5 sm:p-6 flex flex-col gap-2 hover:border-accent/50">
+          <span class="relative z-10 text-xs font-medium text-accent-light">
+            {stat.label}
+          </span>
+          <p
+            class="relative z-10 text-3xl font-bold tracking-tight text-text tabular-nums"
+            data-count-target={stat.countTarget}
+            data-count-suffix={stat.countSuffix ?? ""}
+          >
+            {stat.value}
+          </p>
+          <p class="relative z-10 text-sm text-muted leading-relaxed">
+            {stat.detail}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 mt-6">
+    {
+      achievements.profiles.map((profile) => (
+        <a
+          href={profile.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-xs font-medium text-text hover:border-accent/60 hover:text-accent-light transition-colors"
+        >
+          <span>{profile.platform}</span>
+          <span class="font-mono text-muted">@{profile.handle}</span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  let counterObserver: IntersectionObserver | null = null;
+
+  const initCounters = () => {
+    counterObserver?.disconnect();
+    counterObserver = null;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const els = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-count-target]")
+    );
+    if (els.length === 0) return;
+
+    const animateValue = (el: HTMLElement) => {
+      if (el.dataset.counted === "true") return;
+      el.dataset.counted = "true";
+
+      const target = Number(el.dataset.countTarget);
+      const suffix = el.dataset.countSuffix ?? "";
+      if (!Number.isFinite(target)) return;
+
+      const duration = 900;
+      const start = performance.now();
+
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = `${current}${suffix}`;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+
+      window.requestAnimationFrame(step);
+    };
+
+    counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateValue(entry.target as HTMLElement);
+            counterObserver?.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    els.forEach((el) => counterObserver?.observe(el));
+  };
+
+  document.addEventListener("astro:page-load", initCounters);
+</script>

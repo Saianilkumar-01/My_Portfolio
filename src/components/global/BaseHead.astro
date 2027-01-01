@@ -1,51 +1,44 @@
 ---
-// assets
 import { Font } from "astro:assets";
-
-// components
+import { ClientRouter } from "astro:transitions";
 import Seo, { type Props as SEOProps } from "../../components/global/Seo.astro";
-
-// data
 import { siteMeta } from "../../data/portfolio";
 
-// Layout accepts all SEO props + standard layout props
-export interface Props extends SEOProps {
-  /** Extra <head> content injected after SEO tags (optional). */
-  headSlot?: boolean;
-}
+export interface Props extends SEOProps {}
 
 const {
-  // Required SEO props (pages must supply these two)
   title,
   description,
-  // SEO props with site-wide fallbacks
   titleTemplate = siteMeta.titleTemplate,
   siteName = siteMeta.siteName,
   ogImage = siteMeta.ogImage,
+  ogImageAlt = siteMeta.ogImageAlt,
   keywords = siteMeta.keywords,
   themeColor = siteMeta.themeColor,
   locale = siteMeta.locale,
-  // Pass all remaining SEO props through unchanged
   ...seoProps
 } = Astro.props;
 ---
+
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<link rel="sitemap" href="/sitemap-index.xml" />
-	<Font cssVariable="--font-grunge" />
-	<Font cssVariable="--font-mono" />
-	<meta name="generator" content={Astro.generator} />
-	<Seo
-      title={title}
-      description={description}
-      titleTemplate={titleTemplate}
-      siteName={siteName}
-      ogImage={ogImage}
-      keywords={keywords}
-      themeColor={themeColor}
-      locale={locale}
-      {...seoProps}
-    />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <Font cssVariable="--font-sans" />
+  <Font cssVariable="--font-mono" />
+  <meta name="generator" content={Astro.generator} />
+  <Seo
+    title={title}
+    description={description}
+    titleTemplate={titleTemplate}
+    siteName={siteName}
+    ogImage={ogImage}
+    ogImageAlt={ogImageAlt}
+    keywords={keywords}
+    themeColor={themeColor}
+    locale={locale}
+    {...seoProps}
+  />
+  <ClientRouter />
 </head>

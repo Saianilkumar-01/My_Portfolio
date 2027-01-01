@@ -1,0 +1,105 @@
+---
+import VerifiedBadge from "./VerifiedBadge.astro";
+import type { CertificationItem } from "../../data/portfolio";
+
+interface Props {
+  certification: CertificationItem;
+}
+
+const { certification } = Astro.props;
+const {
+  title,
+  issuer,
+  badgeImage,
+  issueDate,
+  expirationDate,
+  verificationUrl,
+  verified,
+  examCode,
+  level,
+  description,
+} = certification;
+
+const showVerifiedBadge = Boolean(verified && verificationUrl);
+const metaParts = [
+  level,
+  examCode ? `Exam ${examCode}` : undefined,
+  issueDate ? `Issued ${issueDate}` : undefined,
+  expirationDate ? `Expires ${expirationDate}` : undefined,
+].filter(Boolean);
+---
+
+<article class="group/cert flex flex-col sm:flex-row gap-5 rounded-xl border border-border bg-surface p-5 sm:p-6 items-start sm:items-center transition-colors duration-200 hover:border-accent/40 hover:bg-surface-hover">
+  {
+    badgeImage && (
+      <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center rounded-lg border border-border bg-bg/80 p-2.5 overflow-hidden">
+        <img
+          src={badgeImage}
+          alt={`${title} official certification badge`}
+          class="w-full h-full object-contain transition-transform duration-300 ease-out group-hover/cert:scale-105"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    )
+  }
+
+  <div class="flex flex-col gap-2 flex-1 min-w-0">
+    <div class="flex items-center gap-2 flex-wrap">
+      <h3 class="text-lg font-semibold tracking-tight text-text">
+        {title}
+      </h3>
+      {showVerifiedBadge && <VerifiedBadge label="Verified Credential" />}
+    </div>
+
+    <p class="text-sm font-medium text-accent-light">
+      {issuer}
+    </p>
+
+    {
+      metaParts.length > 0 && (
+        <p class="text-xs text-muted">
+          {metaParts.join(" · ")}
+        </p>
+      )
+    }
+
+    {
+      description && (
+        <p class="text-sm leading-relaxed text-muted">
+          {description}
+        </p>
+      )
+    }
+
+    {
+      verificationUrl && (
+        <div class="pt-2">
+          <a
+            href={verificationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-border bg-bg px-3.5 py-2 text-xs font-medium text-text hover:border-accent hover:text-accent-light transition-colors"
+          >
+            <span>Verify Credential</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-3.5 h-3.5 shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+        </div>
+      )
+    }
+  </div>
+</article>

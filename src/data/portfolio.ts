@@ -1,17 +1,35 @@
-export interface SkillCategory {
+export interface SkillGroup {
   id: string;
   category: string;
-  summary: string;
   items: string[];
 }
 
+export interface AchievementStat {
+  label: string;
+  value: string;
+  countTarget?: number;
+  countSuffix?: string;
+  detail: string;
+}
+
+export interface CodingProfile {
+  platform: string;
+  handle: string;
+  url: string;
+}
+
 export interface CertificationItem {
+  id: string;
   title: string;
   issuer: string;
-  date?: string;
-  credentialId?: string;
+  badgeImage?: string;
+  issueDate?: string;
+  expirationDate?: string;
   verificationUrl?: string;
-  description: string;
+  verified: boolean;
+  examCode?: string;
+  level?: string;
+  description?: string;
 }
 
 export interface LeadershipItem {
@@ -27,286 +45,169 @@ export interface EducationItem {
   location: string;
   period: string;
   score: string;
-  details: string;
-}
-
-export interface CompetitiveStat {
-  label: string;
-  value: string;
-  detail: string;
-}
-
-export interface CompetitiveGroup {
-  groupTitle: string;
-  stats: CompetitiveStat[];
-}
-
-export interface CompetitiveProfile {
-  platform: string;
-  handle: string;
-  url: string;
+  coursework?: string[];
 }
 
 export const siteMeta = {
   siteName: "Pappala Sai Anil Kumar",
-  titleTemplate: "%s | Pappala Sai Anil Kumar",
-  defaultTitle: "Pappala Sai Anil Kumar — Generative AI & AI/ML Engineer",
+  titleTemplate: "%s — Pappala Sai Anil Kumar",
+  defaultTitle: "Pappala Sai Anil Kumar — CS Undergraduate | Aspiring AI/ML Engineer",
   description:
-    "Portfolio of Pappala Sai Anil Kumar, a Computer Science undergraduate at KL University focused on Generative AI, Artificial Intelligence, Machine Learning, Data Science, and Algorithmic Problem-Solving.",
+    "Portfolio of Pappala Sai Anil Kumar, B.Tech CSE student at KL University (2024–2028, CGPA 9.46/10), skilled in Java, Python, SQL, full-stack development, and AI/ML.",
   keywords:
-    "Pappala Sai Anil Kumar, Generative AI, AI/ML Engineer, Data Science, Python, Java, Competitive Programming, KL University",
-  themeColor: "#111111",
+    "Pappala Sai Anil Kumar, CS Undergraduate, AI/ML Engineer, Generative AI, Full-Stack, KL University, Python, Java",
+  themeColor: "#09090b",
   locale: "en_US",
-  ogImage: "/og-image.svg",
-  siteUrl: "https://github.com/Saianilkumar-01",
+  ogImage: "/og-image.png",
+  ogImageAlt: "Pappala Sai Anil Kumar — CS Undergraduate | Aspiring AI/ML Engineer",
 };
 
 export const personalInfo = {
   name: "Pappala Sai Anil Kumar",
   shortName: "Sai Anil Kumar",
-  monogram: "PSAK",
-  title: "Generative AI & AI/ML Engineer | Data Science Enthusiast",
-  openToWorkBadge: "Open to Work • AI/ML & GenAI Internships",
+  monogram: "SAK",
+  headline: "CS Undergraduate | Aspiring AI/ML Engineer",
   location: "Vijayawada, Andhra Pradesh, India",
   email: "240030006csehte@gmail.com",
   resumePath: "/resume/Pappala_Sai_Anil_Kumar_Resume.pdf",
   resumeFilename: "Pappala_Sai_Anil_Kumar_Resume.pdf",
   github: "https://github.com/Saianilkumar-01",
-  linkedin: "https://www.linkedin.com/in/sai-anil-kumar-pappala-14292a386/",
+  linkedin: "https://www.linkedin.com/in/saianilkumar01/",
   codechef: "https://www.codechef.com/users/kl2400030006",
   hackerrank: "https://www.hackerrank.com/kl2400030006",
   leetcode: "https://leetcode.com/u/saianilkumar_01/",
-  graduationYear: "2028",
+  graduationPeriod: "2024–2028",
   cgpa: "9.46 / 10",
   university: "Koneru Lakshmaiah University (KL University)",
 };
 
 export const heroContent = {
   intro:
-    "B.Tech Computer Science student at KL University (9.46 CGPA) exploring Generative AI, Machine Learning, Data Science, and algorithmic problem-solving with Python and Java.",
+    "B.Tech CSE student at KL University (9.46 CGPA) skilled in Java, Python, SQL, full-stack development, and AI/ML.",
+  typingSequence: ["AI/ML", "Problem Solving", "Full-Stack"],
   primaryCta: {
-    label: "Download Resume",
+    label: "Resume",
     href: personalInfo.resumePath,
     download: personalInfo.resumeFilename,
   },
   secondaryCta: {
-    label: "View Projects",
+    label: "Projects",
     href: "/projects",
   },
 };
 
-export const aboutContent = {
-  headline:
-    "I'm a Computer Science undergraduate driven by Generative AI, Machine Learning, Data Science, and algorithmic problem-solving.",
-  paragraphs: [
-    "Currently pursuing my B.Tech in Computer Science and Engineering at Koneru Lakshmaiah University (KL University) with a 9.46 / 10 CGPA (Class of 2028), I build strong engineering foundations in Java, Python, C++, C, SQL, data structures, and object-oriented design.",
-    "My core interests lie at the intersection of Artificial Intelligence, Generative AI, Machine Learning, and Data Science — from studying intelligent workflows and AI-assisted development to analyzing data with SQL and solving complex optimization problems under competitive constraints.",
-    "Beyond coursework, I stay actively involved in AI/ML research discussions and workshops through the Kognitiv AI Technical Club at KL University, coordinate peer learning programs at ElevateToOne, and practice algorithmic problem-solving across 270+ DSA challenges.",
-  ],
-  highlights: [
-    "Generative AI",
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Data Science",
-    "Java & Python",
-    "Problem-Solving & Algorithms",
-  ],
-};
-
-export const skillCategories: SkillCategory[] = [
+export const skillGroups: SkillGroup[] = [
   {
-    id: "generative-ai",
-    category: "Generative AI",
-    summary:
-      "AI-assisted development workflows, prompt engineering fundamentals, and active exploration of generative AI systems.",
-    items: [
-      "GitHub Copilot (Certified)",
-      "AI-Assisted Workflows",
-      "Generative AI Foundations",
-    ],
+    id: "languages",
+    category: "Languages",
+    items: ["Java", "Python", "C++", "C", "JavaScript", "SQL"],
   },
   {
     id: "ai-ml",
-    category: "Artificial Intelligence & Machine Learning",
-    summary:
-      "Active participation in AI/ML research discussions, workshops, and foundational algorithmic problem-solving.",
+    category: "AI / ML",
     items: [
-      "AI/ML Research & Workshops",
-      "Dynamic Programming & Graph Algorithms",
-      "Complexity & Optimization Analysis",
+      "Machine Learning",
+      "Deep Learning",
+      "Generative AI",
+      "OpenCV",
+      "Vertex AI",
     ],
   },
   {
-    id: "data-science",
-    category: "Data Science",
-    summary:
-      "Structured data querying, relational schema modeling, and analytical reasoning for data-driven workflows.",
+    id: "backend",
+    category: "Backend",
     items: [
-      "SQL Data Analysis",
-      "Relational Data Modeling",
-      "Query Optimization",
+      "Spring Boot",
+      "Hibernate",
+      "Spring Data JPA",
+      "FastAPI",
+      "REST APIs",
+      "JWT",
     ],
   },
   {
-    id: "languages",
-    category: "Programming Languages",
-    summary:
-      "Core languages used for AI/ML exploration, object-oriented programming, competitive coding, and data querying.",
-    items: ["Python", "Java", "C++", "C", "SQL"],
+    id: "frontend",
+    category: "Frontend",
+    items: ["React.js", "HTML5", "CSS3"],
   },
   {
     id: "databases",
     category: "Databases",
-    summary:
-      "Designing normalized schemas, writing complex analytical queries, and tuning database performance.",
-    items: [
-      "MySQL",
-      "Relational Database Design",
-      "Schema Design",
-      "Query Optimization",
-    ],
+    items: ["MySQL", "Relational Database Design", "SQL Optimization"],
   },
   {
-    id: "cloud",
-    category: "Cloud Computing",
-    summary:
-      "Cloud infrastructure fundamentals and architecture principles.",
-    items: ["AWS", "Cloud Architecture Foundations"],
+    id: "architecture",
+    category: "Architecture",
+    items: ["Microservices", "API Gateway", "Service Discovery"],
   },
   {
     id: "tools",
-    category: "Development Tools",
-    summary:
-      "Daily tools for version control, collaborative development, and AI-augmented coding.",
-    items: ["Git", "GitHub", "VS Code", "GitHub Copilot"],
-  },
-  {
-    id: "cs-fundamentals",
-    category: "Computer Science Fundamentals",
-    summary:
-      "Strong academic and competitive foundation across core CS theory and systems.",
+    category: "Cloud & Tools",
     items: [
-      "Object-Oriented Design (Java)",
-      "Data Structures & Algorithms",
-      "Complexity Analysis",
-      "Database Management Systems",
-      "Computer Networks",
-      "Operating Systems",
-      "Problem-Solving",
+      "AWS",
+      "Google Cloud",
+      "Docker",
+      "Git",
+      "GitHub",
+      "Eclipse",
+      "VS Code",
+      "Postman",
     ],
   },
 ];
 
-export const competitiveProgramming = {
-  title: "Competitive Programming",
+export const achievements = {
+  title: "Achievements",
   subtitle:
-    "Consistent algorithmic problem-solving across data structures, dynamic programming, graphs, trees, and complexity analysis.",
-  groups: [
+    "Consistent competitive programming practice across DSA, dynamic programming, graphs, and trees.",
+  stats: [
     {
-      groupTitle: "CodeChef & Overall DSA",
-      stats: [
-        {
-          label: "DSA Problems Solved",
-          value: "270+",
-          detail: "Data structures, dynamic programming, graphs, trees & complexity analysis",
-        },
-        {
-          label: "CodeChef Rating",
-          value: "1465",
-          detail: "Highest rating achieved: 1531",
-        },
-        {
-          label: "Highest CodeChef Rating",
-          value: "1531",
-          detail: "Time-constrained algorithmic challenges",
-        },
-        {
-          label: "Rated Contests",
-          value: "22+",
-          detail: "Competitive algorithm & data structure rounds",
-        },
-      ],
+      label: "Problems Solved",
+      value: "270+",
+      countTarget: 270,
+      countSuffix: "+",
+      detail: "Covering DSA, dynamic programming, graphs, and trees",
     },
     {
-      groupTitle: "LeetCode Performance",
-      stats: [
-        {
-          label: "LeetCode Contest Rating",
-          value: "1,473",
-          detail: "6 contests attended • Top 53.55% • Global Rank 476,683 / 897,632",
-        },
-        {
-          label: "LeetCode Problems Solved",
-          value: "73",
-          detail: "59 Easy • 13 Medium • 1 Hard",
-        },
-        {
-          label: "Languages & Topics",
-          value: "Python3 & MySQL",
-          detail: "Python3 (72), MySQL (1) • Dynamic Programming, Backtracking, Monotonic Stack",
-        },
-        {
-          label: "Yearly Activity",
-          value: "100 Submissions",
-          detail: "32 total active days • 7-day max streak",
-        },
-      ],
+      label: "CodeChef Highest Rating",
+      value: "1531",
+      countTarget: 1531,
+      countSuffix: "",
+      detail: "Current CodeChef rating: 1465",
     },
-  ] satisfies CompetitiveGroup[],
+    {
+      label: "Rated Contests",
+      value: "22+",
+      countTarget: 22,
+      countSuffix: "+",
+      detail: "Time-constrained algorithmic and data structure challenges",
+    },
+    {
+      label: "LeetCode Contest Rating",
+      value: "1473",
+      countTarget: 1473,
+      countSuffix: "",
+      detail: "73 problems solved (59 Easy, 13 Medium, 1 Hard) • 6 contests",
+    },
+  ] satisfies AchievementStat[],
   profiles: [
-    {
-      platform: "LeetCode",
-      handle: "saianilkumar_01",
-      url: personalInfo.leetcode,
-    },
     {
       platform: "CodeChef",
       handle: "kl2400030006",
       url: personalInfo.codechef,
     },
     {
+      platform: "LeetCode",
+      handle: "saianilkumar_01",
+      url: personalInfo.leetcode,
+    },
+    {
       platform: "HackerRank",
       handle: "kl2400030006",
       url: personalInfo.hackerrank,
     },
-  ] satisfies CompetitiveProfile[],
+  ] satisfies CodingProfile[],
 };
-
-export const certifications: CertificationItem[] = [
-  {
-    title: "AWS Certified Solutions Architect – Associate",
-    issuer: "Amazon Web Services (AWS)",
-    // date: "YYYY",
-    // credentialId: "Add Credential ID",
-    // verificationUrl: "https://www.credly.com/...",
-    description:
-      "Cloud architecture certification covering scalable, resilient, and cost-optimized AWS solutions. (Add issue date, credential ID, and verification URL in src/data/portfolio.ts.)",
-  },
-  {
-    title: "GitHub Copilot Certification",
-    issuer: "GitHub",
-    date: "2024",
-    // credentialId: "Add Credential ID",
-    // verificationUrl: "https://...",
-    description:
-      "Certified in AI-assisted development workflows and best practices using GitHub Copilot.",
-  },
-];
-
-export const leadership: LeadershipItem[] = [
-  {
-    role: "Member",
-    organization: "Kognitiv AI Technical Club, KL University",
-    description:
-      "Engaged in AI/ML research discussions, technical workshops, and hands-on projects within the club.",
-  },
-  {
-    role: "Learning Program Coordinator",
-    organization: "ElevateToOne",
-    description:
-      "Organized and coordinated structured learning sessions and programs for peer groups, demonstrating leadership and communication skills.",
-  },
-];
 
 export const education: EducationItem[] = [
   {
@@ -315,19 +216,118 @@ export const education: EducationItem[] = [
     location: "Vijayawada, Andhra Pradesh",
     period: "2024 – 2028",
     score: "CGPA: 9.46 / 10",
-    details:
-      "Relevant Coursework: Data Structures & Algorithms, OOP with Java, Database Management Systems (SQL), Computer Networks, Operating Systems.",
+    coursework: [
+      "Data Structures & Algorithms",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+    ],
   },
   {
     degree: "Intermediate (MPC)",
     institution: "Sri Chaitanya Junior College",
     location: "Andhra Pradesh",
     period: "2022 – 2024",
-    score: "Percentage: 93.4%",
-    details:
-      "Completed higher secondary education in Mathematics, Physics, and Chemistry.",
+    score: "93.4%",
   },
 ];
+
+export const certifications: CertificationItem[] = [
+  {
+    id: "aws-certified-cloud-practitioner",
+    title: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services (AWS)",
+    badgeImage: "/badges/aws-cloud-practitioner.png",
+    issueDate: "June 17, 2026",
+    examCode: "CLF-C02",
+    level: "Foundational",
+    verificationUrl:
+      "https://www.credly.com/badges/038479ac-212b-4c7b-a646-c9e893b71c5a/public_url",
+    verified: true,
+    description:
+      "Foundational AWS certification validating cloud concepts, core AWS services, security, architecture, and cloud economics.",
+  },
+  {
+    id: "github-copilot",
+    title: "GitHub Copilot",
+    issuer: "Microsoft",
+    badgeImage: "/badges/github-copilot.svg",
+    issueDate: "November 22, 2025",
+    expirationDate: "November 22, 2027",
+    verificationUrl:
+      "https://learn.microsoft.com/api/credentials/share/en-gb/Saianilkumarpappala-6881/9BB0EF74C9A4C5D4?sharingId=89D8EC1622C78C46",
+    verified: true,
+    description:
+      "Verified credential demonstrating expertise in prompt engineering, responsible AI usage, privacy safeguards, and AI-assisted development workflows.",
+  },
+  {
+    id: "google-cloud-skills-boost",
+    title: "Google Cloud Skills Boost (Diamond League)",
+    issuer: "Google Cloud",
+    verified: false,
+    description:
+      "Generative AI, Vertex AI, and Responsible AI; badges in AI Agents, Vector Search, and Multimodal RAG.",
+  },
+  {
+    id: "generative-ai-internship",
+    title: "Generative AI Internship",
+    issuer: "Training Program",
+    verified: false,
+    description:
+      "Nine weeks of hands-on learning and practical assignments in Generative AI.",
+  },
+];
+
+export const leadership: LeadershipItem[] = [
+  {
+    role: "Vice President",
+    organization: "Kognitiv AI Technical Club, KL University",
+    description:
+      "Coordinating technical workshops and student AI/ML projects.",
+  },
+  {
+    role: "Learning Program Coordinator",
+    organization: "ElevateToOne",
+    description:
+      "Organized structured peer learning sessions.",
+  },
+];
+
+export const aboutContent = {
+  title: "About Me",
+  summary:
+    "Computer Science undergraduate skilled in Java, Python, SQL, full-stack development, and AI/ML, with experience building REST APIs, microservices, and database-driven applications.",
+  paragraphs: [
+    "Pursuing my B.Tech in Computer Science and Engineering at Koneru Lakshmaiah University (2024–2028) with a 9.46 / 10 CGPA, I combine strong algorithmic foundations with hands-on software engineering and AI/ML development.",
+    "Across projects and training, I have worked on LLM evaluation and observability dashboards with FastAPI and Streamlit, deep learning sign language recognition with OpenCV, and microservices-backed applications using Spring Boot, React.js, and MySQL.",
+    "As Vice President of the Kognitiv AI Technical Club and a Learning Program Coordinator at ElevateToOne, I actively coordinate workshops, student AI/ML projects, and structured peer learning sessions.",
+  ],
+  focusAreas: [
+    {
+      title: "Generative AI & Computer Vision",
+      description:
+        "Building LLM evaluation pipelines, multimodal RAG experiments, and OpenCV deep learning workflows.",
+    },
+    {
+      title: "Full-Stack & Microservices",
+      description:
+        "Developing REST APIs, microservices, API gateways, and database-driven systems with Spring Boot, FastAPI, React.js, and MySQL.",
+    },
+    {
+      title: "Algorithms & Competitive Coding",
+      description:
+        "Practicing DSA, dynamic programming, graphs, and trees across 270+ solved problems and rated contests.",
+    },
+  ],
+  coursework: [
+    "Data Structures & Algorithms",
+    "OOP",
+    "DBMS",
+    "Operating Systems",
+    "Computer Networks",
+  ],
+};
 
 export const navigationLinks = [
   { title: "Home", href: "/" },
@@ -337,19 +337,15 @@ export const navigationLinks = [
 ];
 
 export const socialLinks = [
-  { title: "LinkedIn", href: personalInfo.linkedin },
   { title: "GitHub", href: personalInfo.github },
-  { title: "LeetCode", href: personalInfo.leetcode },
+  { title: "LinkedIn", href: personalInfo.linkedin },
   { title: "CodeChef", href: personalInfo.codechef },
+  { title: "LeetCode", href: personalInfo.leetcode },
   { title: "HackerRank", href: personalInfo.hackerrank },
 ];
 
 export const contactContent = {
-  headline: "Let's Connect for AI/ML, Generative AI & Data Science Opportunities",
-  intro:
-    "I am actively looking for Generative AI, Artificial Intelligence, Machine Learning, and Data Science internships where I can apply strong problem-solving, Python, Java, and data modeling skills to real-world problems.",
-  availability:
-    "Based in Vijayawada, Andhra Pradesh, India — open to remote and on-site internship roles.",
-  ctaLabel: "Contact Me",
-  ctaHref: `mailto:${personalInfo.email}?subject=Internship%20%2F%20Collaboration%20Inquiry`,
+  headline: "Get in Touch",
+  description:
+    "Open to AI/ML and software engineering internships and technical collaborations.",
 };

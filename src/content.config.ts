@@ -2,13 +2,6 @@ import { glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 
-/**
- * Expandable Projects Collection
- *
- * To add a new project later without modifying any components or pages:
- * 1. Add screenshots to `src/content/projects/images/<slug>/`
- * 2. Create `src/content/projects/<slug>.md` (see `_project-template.md.example`)
- */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
@@ -16,6 +9,7 @@ const projects = defineCollection({
       title: z.string().max(80),
       slug: z.string(),
       category: z.enum([
+        'Full-Stack',
         'Generative AI',
         'AI / Machine Learning',
         'Data Science',

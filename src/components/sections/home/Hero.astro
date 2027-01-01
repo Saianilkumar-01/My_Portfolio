@@ -1,70 +1,448 @@
 ---
-// components
-import Container from "../../elements/Container.astro";
-import Text from "../../elements/Text.astro";
-import Heading from "../../elements/Heading.astro";
-import ImageContainer from "../../elements/ImageContainer.astro";
-import Link from "../../elements/Link.astro";
-
-// assets
-import profilePlaceholder from "../../../assets/images/profile-placeholder.svg";
-
-// data
 import { heroContent, personalInfo } from "../../../data/portfolio";
 ---
 
-<Container variant={"xl"} class="flex flex-col gap-8 min-h-[calc(100vh-8rem)] justify-center animate-fade-up">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-        <span class="inline-flex items-center gap-3 px-4 py-1.5 border-2 border-base-900 bg-base-100/80 font-mono text-12 uppercase tracking-widest text-base-900">
-            <span class="w-2.5 h-2.5 rounded-full bg-base-900 animate-pulse" aria-hidden="true"></span>
-            {personalInfo.openToWorkBadge}
+<section
+  id="hero"
+  class="relative mx-auto max-w-5xl px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24 overflow-hidden"
+>
+  <div class="relative grid grid-cols-1 md:grid-cols-12 items-center gap-10">
+    <!-- Left Content -->
+    <div class="relative z-10 md:col-span-7 flex flex-col gap-5">
+      <p
+        class="hero-stagger hero-stagger-1 text-sm font-medium text-accent-light min-h-[1.5rem] flex items-center"
+        aria-label={personalInfo.headline}
+      >
+        <span
+          id="hero-typed-headline"
+          data-final={personalInfo.headline}
+          data-phrases={JSON.stringify(heroContent.typingSequence)}
+        >
+          {personalInfo.headline}
         </span>
-        <Text variant={'xsm'} class="text-base-700 uppercase tracking-wider">
-            {personalInfo.location} &bull; Class of {personalInfo.graduationYear} &bull; CGPA {personalInfo.cgpa}
-        </Text>
+        <span id="hero-typing-caret" class="typing-caret hidden" aria-hidden="true"></span>
+      </p>
+
+      <h1 class="hero-stagger hero-stagger-2 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text leading-[1.08]">
+        {personalInfo.name}
+      </h1>
+
+      <p class="hero-stagger hero-stagger-3 text-base sm:text-lg leading-relaxed text-muted max-w-xl">
+        {heroContent.intro}
+      </p>
+
+      <div class="hero-stagger hero-stagger-4 flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href={heroContent.primaryCta.href}
+          download={heroContent.primaryCta.download}
+          class="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+        >
+          {heroContent.primaryCta.label}
+        </a>
+        <a
+          href={heroContent.secondaryCta.href}
+          class="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium text-text hover:border-accent/60 hover:bg-surface-hover transition-colors"
+        >
+          {heroContent.secondaryCta.label}
+        </a>
+      </div>
+
+      <div class="hero-stagger hero-stagger-5 flex flex-wrap items-center gap-6 pt-1 text-sm font-medium text-muted">
+        <a
+          href={personalInfo.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-accent-light transition-colors underline underline-offset-4 decoration-border hover:decoration-accent-light"
+        >
+          GitHub
+        </a>
+        <a
+          href={personalInfo.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-accent-light transition-colors underline underline-offset-4 decoration-border hover:decoration-accent-light"
+        >
+          LinkedIn
+        </a>
+      </div>
     </div>
 
-    <div class="flex md:flex-row flex-col gap-10 items-start">
-        <div class="md:flex-2 min-w-0 flex flex-col items-start gap-6 w-full">
-            <Heading tagName="h1" tagSize="hero" class="leading-[0.95]">
-                {personalInfo.name}
-            </Heading>
-            <Text variant={'lg'} class="text-base-800 tracking-wide uppercase">
-                {personalInfo.title}
-            </Text>
-            <Text variant={'sm'} class="text-base-800 max-w-2xl">
-                {heroContent.intro}
-            </Text>
-
-            <div class="flex flex-wrap gap-4 pt-2">
-                <Link
-                    variant={'button'}
-                    href={heroContent.primaryCta.href}
-                    download={heroContent.primaryCta.download}
-                >
-                    {heroContent.primaryCta.label}
-                </Link>
-                <Link variant={'button'} href={heroContent.secondaryCta.href}>
-                    {heroContent.secondaryCta.label}
-                </Link>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-6 pt-1">
-                <Link variant={'nav'} href={personalInfo.github} newWindow={true}>
-                    GitHub
-                </Link>
-                <Link variant={'nav'} href={personalInfo.linkedin} newWindow={true}>
-                    LinkedIn
-                </Link>
-            </div>
-        </div>
-
-        <div class="w-full md:h-[500px] h-[380px] md:flex-1">
-            <ImageContainer
-                src={profilePlaceholder}
-                alt={`${personalInfo.name} profile portrait`}
-                grayscale={false}
-            />
-        </div>
+    <!-- Living Graph Canvas: faint backdrop on mobile, interactive right panel on desktop -->
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 w-72 opacity-25 md:pointer-events-auto md:static md:col-span-5 md:w-full md:h-[340px] md:opacity-100"
+      aria-hidden="true"
+    >
+      <canvas
+        id="living-graph-canvas"
+        class="h-full w-full block rounded-2xl md:border md:border-border/60 md:bg-surface/40"
+      ></canvas>
     </div>
-</Container>
+  </div>
+</section>
+
+<script>
+  let heroCleanup: (() => void) | null = null;
+
+  const initHero = () => {
+    heroCleanup?.();
+    heroCleanup = null;
+
+    const cleanups: Array<() => void> = [];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // 0. Sequential Hero fade-up via WAAPI (keeps text readable at opacity: 1 without JS)
+    if (!reducedMotion) {
+      const staggerEls = Array.from(document.querySelectorAll<HTMLElement>(".hero-stagger"));
+      staggerEls.forEach((el, idx) => {
+        if (typeof el.animate === "function") {
+          el.animate(
+            [
+              { opacity: 0.2, transform: "translateY(10px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: 380,
+              delay: idx * 65,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "none",
+            }
+          );
+        }
+      });
+    }
+
+    // 1. Headline typing sequence (runs once on load, ends on full headline)
+    const typedEl = document.getElementById("hero-typed-headline");
+    const caretEl = document.getElementById("hero-typing-caret");
+
+    if (typedEl && !reducedMotion && !typedEl.dataset.typedDone) {
+      typedEl.dataset.typedDone = "true";
+      const finalHeadline = typedEl.dataset.final ?? typedEl.textContent?.trim() ?? "";
+      let phrases: string[] = [];
+      try {
+        phrases = JSON.parse(typedEl.dataset.phrases ?? "[]");
+      } catch {
+        phrases = [];
+      }
+
+      const sequence = [...phrases, finalHeadline];
+      let cancelled = false;
+      let timerId: number | undefined;
+      cleanups.push(() => {
+        cancelled = true;
+        if (timerId !== undefined) window.clearTimeout(timerId);
+      });
+
+      caretEl?.classList.remove("hidden");
+
+      const sleep = (ms: number) =>
+        new Promise<void>((resolve) => {
+          timerId = window.setTimeout(resolve, ms);
+        });
+
+      const runTyping = async () => {
+        for (let idx = 0; idx < sequence.length; idx++) {
+          const target = sequence[idx];
+          const isLast = idx === sequence.length - 1;
+
+          for (let c = 1; c <= target.length; c++) {
+            if (cancelled) return;
+            typedEl.textContent = target.slice(0, c);
+            await sleep(isLast ? 34 : 42);
+          }
+
+          if (!isLast) {
+            await sleep(620);
+            for (let c = target.length - 1; c >= 0; c--) {
+              if (cancelled) return;
+              typedEl.textContent = target.slice(0, c);
+              await sleep(22);
+            }
+            await sleep(160);
+          }
+        }
+        caretEl?.classList.add("hidden");
+      };
+
+      void runTyping();
+    }
+
+    // 2. Interactive Living Graph Canvas with drifting nodes, cursor glow, and BFS pulse
+    const canvas = document.getElementById("living-graph-canvas") as HTMLCanvasElement | null;
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        interface Node {
+          x: number;
+          y: number;
+          vx: number;
+          vy: number;
+          radius: number;
+          pulseAt: number;
+        }
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let nodes: Node[] = [];
+        let edges: Array<[number, number]> = [];
+        let adj: number[][] = [];
+        let pointer = { x: -9999, y: -9999, active: false };
+        let rafId: number | null = null;
+        let isVisible = true;
+        let lastBfsTrigger = 0;
+        const PULSE_DURATION = 950;
+        const BFS_HOP_DELAY = 180;
+        const BFS_INTERVAL = 3400;
+
+        const buildGraph = () => {
+          const rect = canvas.getBoundingClientRect();
+          width = Math.max(rect.width, 200);
+          height = Math.max(rect.height, 200);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = width < 320 ? 18 : 28;
+          nodes = Array.from({ length: count }, (_, i) => {
+            const cols = width < 320 ? 4 : 6;
+            const rows = Math.ceil(count / cols);
+            const col = i % cols;
+            const row = Math.floor(i / cols);
+            const cellW = width / cols;
+            const cellH = height / rows;
+            return {
+              x: cellW * (col + 0.25 + Math.random() * 0.5),
+              y: cellH * (row + 0.25 + Math.random() * 0.5),
+              vx: (Math.random() - 0.5) * 0.24,
+              vy: (Math.random() - 0.5) * 0.24,
+              radius: 2.3 + Math.random() * 1.4,
+              pulseAt: -99999,
+            };
+          });
+
+          recomputeEdges();
+        };
+
+        const recomputeEdges = () => {
+          const maxDist = Math.min(width, height) * 0.34;
+          edges = [];
+          adj = nodes.map(() => []);
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const dx = nodes[i].x - nodes[j].x;
+              const dy = nodes[i].y - nodes[j].y;
+              if (dx * dx + dy * dy <= maxDist * maxDist) {
+                edges.push([i, j]);
+                adj[i].push(j);
+                adj[j].push(i);
+              }
+            }
+          }
+        };
+
+        const triggerBfsPulse = (startIdx: number, now: number) => {
+          if (nodes.length === 0) return;
+          const dist = new Array(nodes.length).fill(-1);
+          const queue: number[] = [startIdx];
+          dist[startIdx] = 0;
+
+          while (queue.length > 0) {
+            const cur = queue.shift()!;
+            nodes[cur].pulseAt = now + dist[cur] * BFS_HOP_DELAY;
+            for (const nxt of adj[cur]) {
+              if (dist[nxt] === -1) {
+                dist[nxt] = dist[cur] + 1;
+                queue.push(nxt);
+              }
+            }
+          }
+        };
+
+        const drawFrame = (now: number, updatePhysics: boolean) => {
+          ctx.clearRect(0, 0, width, height);
+
+          if (updatePhysics) {
+            const pad = 16;
+            for (const n of nodes) {
+              n.x += n.vx;
+              n.y += n.vy;
+              if (n.x < pad || n.x > width - pad) {
+                n.vx *= -1;
+                n.x = Math.max(pad, Math.min(width - pad, n.x));
+              }
+              if (n.y < pad || n.y > height - pad) {
+                n.vy *= -1;
+                n.y = Math.max(pad, Math.min(height - pad, n.y));
+              }
+            }
+            recomputeEdges();
+
+            if (now - lastBfsTrigger >= BFS_INTERVAL) {
+              lastBfsTrigger = now;
+              const seed = Math.floor(Math.random() * nodes.length);
+              triggerBfsPulse(seed, now);
+            }
+          }
+
+          const pulseIntensity = (n: Node) => {
+            const elapsed = now - n.pulseAt;
+            if (elapsed < 0 || elapsed > PULSE_DURATION) return 0;
+            return Math.sin((elapsed / PULSE_DURATION) * Math.PI);
+          };
+
+          const cursorGlow = (n: Node) => {
+            if (!pointer.active) return 0;
+            const dx = n.x - pointer.x;
+            const dy = n.y - pointer.y;
+            const d = Math.hypot(dx, dy);
+            return d < 120 ? 1 - d / 120 : 0;
+          };
+
+          // Draw edges
+          for (const [i, j] of edges) {
+            const a = nodes[i];
+            const b = nodes[j];
+            const pEnergy = Math.max(pulseIntensity(a), pulseIntensity(b));
+            const cEnergy = Math.max(cursorGlow(a), cursorGlow(b));
+            const energy = Math.min(1, pEnergy * 0.9 + cEnergy * 0.85);
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.lineWidth = 1 + energy * 1.1;
+            ctx.strokeStyle =
+              energy > 0.05
+                ? `rgba(96, 165, 250, ${0.18 + energy * 0.68})`
+                : "rgba(161, 161, 170, 0.16)";
+            ctx.stroke();
+          }
+
+          // Draw nodes
+          for (const n of nodes) {
+            const pEnergy = pulseIntensity(n);
+            const cEnergy = cursorGlow(n);
+            const energy = Math.min(1, Math.max(pEnergy, cEnergy));
+
+            if (energy > 0.1) {
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, n.radius + 4 + energy * 5, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(59, 130, 246, ${energy * 0.24})`;
+              ctx.fill();
+            }
+
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius + energy * 1.6, 0, Math.PI * 2);
+            ctx.fillStyle =
+              energy > 0.08
+                ? `rgba(96, 165, 250, ${0.55 + energy * 0.45})`
+                : "rgba(244, 244, 246, 0.55)";
+            ctx.fill();
+          }
+        };
+
+        const tick = (now: number) => {
+          if (!isVisible || document.hidden) {
+            rafId = null;
+            return;
+          }
+          drawFrame(now, true);
+          rafId = window.requestAnimationFrame(tick);
+        };
+
+        const startLoop = () => {
+          if (reducedMotion || rafId !== null || !isVisible || document.hidden) return;
+          rafId = window.requestAnimationFrame(tick);
+        };
+
+        const stopLoop = () => {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        };
+
+        buildGraph();
+        drawFrame(performance.now(), false);
+
+        if (!reducedMotion) {
+          lastBfsTrigger = performance.now() - BFS_INTERVAL + 900;
+          startLoop();
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              isVisible = entries[0]?.isIntersecting ?? true;
+              if (isVisible) startLoop();
+              else stopLoop();
+            },
+            { threshold: 0.05 }
+          );
+          observer.observe(canvas);
+          cleanups.push(() => observer.disconnect());
+
+          const onPointerMove = (e: PointerEvent) => {
+            const rect = canvas.getBoundingClientRect();
+            pointer = {
+              x: e.clientX - rect.left,
+              y: e.clientY - rect.top,
+              active: true,
+            };
+          };
+          const onPointerLeave = () => {
+            pointer.active = false;
+          };
+          const onClick = (e: MouseEvent) => {
+            const rect = canvas.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            let best = 0;
+            let bestDist = Infinity;
+            nodes.forEach((n, idx) => {
+              const d = (n.x - px) ** 2 + (n.y - py) ** 2;
+              if (d < bestDist) {
+                bestDist = d;
+                best = idx;
+              }
+            });
+            lastBfsTrigger = performance.now();
+            triggerBfsPulse(best, performance.now());
+          };
+
+          canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+          canvas.addEventListener("pointerleave", onPointerLeave);
+          canvas.addEventListener("click", onClick);
+
+          const onVis = () => {
+            if (document.hidden) stopLoop();
+            else startLoop();
+          };
+          document.addEventListener("visibilitychange", onVis);
+
+          cleanups.push(() => {
+            canvas.removeEventListener("pointermove", onPointerMove);
+            canvas.removeEventListener("pointerleave", onPointerLeave);
+            canvas.removeEventListener("click", onClick);
+            document.removeEventListener("visibilitychange", onVis);
+            stopLoop();
+          });
+        }
+
+        const onResize = () => {
+          buildGraph();
+          drawFrame(performance.now(), false);
+        };
+        window.addEventListener("resize", onResize, { passive: true });
+        cleanups.push(() => window.removeEventListener("resize", onResize));
+      }
+    }
+
+    heroCleanup = () => cleanups.forEach((fn) => fn());
+  };
+
+  document.addEventListener("astro:page-load", initHero);
+  document.addEventListener("astro:before-swap", () => {
+    heroCleanup?.();
+    heroCleanup = null;
+  });
+</script>

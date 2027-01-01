@@ -1,19 +1,74 @@
 ---
-// layout
 import Layout from "../layouts/Layout.astro";
-
-// components
-import Intro from "../components/sections/contact/Intro.astro";
-import ContactDetails from "../components/sections/contact/ContactDetails.astro";
-
-// data
 import { personalInfo } from "../data/portfolio";
+
+const contactCards = [
+  {
+    label: "Email",
+    value: personalInfo.email,
+    href: `mailto:${personalInfo.email}`,
+    external: false,
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/saianilkumar01",
+    href: personalInfo.linkedin,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: "github.com/Saianilkumar-01",
+    href: personalInfo.github,
+    external: true,
+  },
+  {
+    label: "Location",
+    value: personalInfo.location,
+    href: undefined,
+    external: false,
+  },
+];
 ---
 
 <Layout
-    title="Contact"
-    description={`Contact ${personalInfo.name} — Email, LinkedIn, GitHub, and location in ${personalInfo.location}.`}
+  title="Contact"
+  description={`Contact ${personalInfo.name} for AI/ML internships and engineering opportunities.`}
 >
-    <Intro />
-    <ContactDetails />
+  <section class="mx-auto max-w-5xl px-5 pt-16 pb-16 sm:px-8 sm:pt-20">
+    <div class="flex flex-col gap-4 max-w-2xl mb-10">
+      <p class="text-sm font-medium text-accent-light">
+        Open to AI/ML Internships
+      </p>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-text">
+        Contact
+      </h1>
+      <p class="text-base leading-relaxed text-muted">
+        Reach out via email or LinkedIn for AI/ML internships, technical collaborations, or project inquiries.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {
+        contactCards.map((item) => (
+          <div class="rounded-xl border border-border bg-surface p-5 sm:p-6 flex flex-col gap-2 transition-colors duration-200 hover:border-accent/40">
+            <span class="text-xs font-medium text-accent-light">
+              {item.label}
+            </span>
+            {item.href ? (
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                class="text-base font-medium text-text hover:text-accent-light transition-colors break-all"
+              >
+                {item.value}
+              </a>
+            ) : (
+              <p class="text-base font-medium text-text">{item.value}</p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </section>
 </Layout>

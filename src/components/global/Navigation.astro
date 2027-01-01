@@ -1,76 +1,155 @@
 ---
-// components
-import Link from "../elements/Link.astro";
-
-// data
-import { navigationLinks } from "../../data/portfolio";
+import { navigationLinks, personalInfo } from "../../data/portfolio";
 
 const currentPath = Astro.url.pathname;
 const isActive = (href: string) =>
   href === "/" ? currentPath === "/" : currentPath.startsWith(href);
 ---
 
-<nav aria-label="Primary Navigation" class="flex justify-end py-8 fixed top-0 right-6 left-0 z-50 pointer-events-none">
-    <!-- Desktop Nav -->
-    <ul class="hidden md:flex gap-8 pointer-events-auto bg-base-100/75 backdrop-blur-xs px-5 py-2 border border-base-900/20">
-        {
-            navigationLinks.map((link, index) => (
-                <li>
-                    <Link
-                        href={link.href}
-                        variant={'nav'}
-                        class={isActive(link.href) ? "text-base-700" : ""}
-                    >
-                        {index + 1}. {link.title}
-                    </Link>
-                </li>
-            ))
-        }
+<header class="sticky top-0 z-40 border-b border-border/80 bg-bg/85 backdrop-blur-md">
+  <nav aria-label="Primary Navigation" class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
+    <a
+      href="/"
+      class="text-sm font-semibold tracking-tight text-text hover:text-accent-light transition-colors"
+    >
+      {personalInfo.shortName}
+    </a>
+
+    <!-- Desktop Navigation -->
+    <ul class="hidden md:flex items-center gap-7">
+      {
+        navigationLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              class:list={[
+                "text-sm font-medium transition-colors",
+                isActive(link.href)
+                  ? "text-accent-light"
+                  : "text-muted hover:text-text",
+              ]}
+            >
+              {link.title}
+            </a>
+          </li>
+        ))
+      }
     </ul>
-    <!-- Mobile Nav -->
-    <div class="md:hidden pointer-events-auto">
-        <button id="open-nav" type="button" aria-label="Open Navigation" aria-expanded="false" aria-controls="mobile-nav" class="cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path fill="#ffffff" d="m9.5 16.5l7-4.5l-7-4.5v9ZM12 22q-2.075 0-3.9-.788t-3.175-2.137q-1.35-1.35-2.137-3.175T2 12q0-2.075.788-3.9t2.137-3.175q1.35-1.35 3.175-2.137T12 2q2.075 0 3.9.788t3.175 2.137q1.35 1.35 2.138 3.175T22 12q0 2.075-.788 3.9t-2.137 3.175q-1.35 1.35-3.175 2.138T12 22Zm0-2q3.35 0 5.675-2.325T20 12q0-3.35-2.325-5.675T12 4Q8.65 4 6.325 6.325T4 12q0 3.35 2.325 5.675T12 20Zm0-8Z"/></svg>
-        </button>
-        <div class="hidden fixed inset-0 bg-base-100 z-50" id="mobile-nav">
-            <div class="flex flex-col items-center justify-center h-full">
-                <button id="close-nav" type="button" aria-label="Close Navigation" class="absolute top-6 right-6 text-white cursor-pointer">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path fill="#ffffff" d="M9 16h2V8H9v8Zm4 0h2V8h-2v8Zm-1 6q-2.075 0-3.9-.788t-3.175-2.137q-1.35-1.35-2.137-3.175T2 12q0-2.075.788-3.9t2.137-3.175q1.35-1.35 3.175-2.137T12 2q2.075 0 3.9.788t3.175 2.137q1.35 1.35 2.138 3.175T22 12q0 2.075-.788 3.9t-2.137 3.175q-1.35 1.35-3.175 2.138T12 22Zm0-2q3.35 0 5.675-2.325T20 12q0-3.35-2.325-5.675T12 4Q8.65 4 6.325 6.325T4 12q0 3.35 2.325 5.675T12 20Zm0-8Z"/></svg>
-                </button>
-                <ul class="flex flex-col p-6 gap-5 md:hidden text-center">
-                    {
-                        navigationLinks.map((link, index) => (
-                            <li><Link href={link.href} variant={'nav'}>{index + 1}. {link.title}</Link></li>
-                        ))
-                    }
-                </ul>
-            </div>
-        </div>
-    </div>
-</nav>
+
+    <!-- Mobile Hamburger Button -->
+    <button
+      id="nav-toggle"
+      type="button"
+      class="md:hidden inline-flex items-center justify-center rounded-lg border border-border bg-surface p-2 text-text hover:border-accent/60 hover:text-accent-light transition-colors cursor-pointer"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg
+        id="nav-icon-open"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-5 w-5"
+        aria-hidden="true"
+      >
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+      <svg
+        id="nav-icon-close"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="hidden h-5 w-5"
+        aria-hidden="true"
+      >
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-bg">
+    <ul class="mx-auto flex max-w-5xl flex-col px-5 py-4 sm:px-8 gap-1">
+      {
+        navigationLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              class:list={[
+                "block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                isActive(link.href)
+                  ? "bg-surface text-accent-light"
+                  : "text-muted hover:bg-surface hover:text-text",
+              ]}
+            >
+              {link.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
 
 <script>
-    const mobileNav = document.querySelector('#mobile-nav') as HTMLElement | null;
-    const openBtn = document.querySelector('#open-nav') as HTMLButtonElement | null;
-    const closeBtn = document.querySelector('#close-nav') as HTMLButtonElement | null;
+  let navAbort: AbortController | null = null;
 
-    const closeMenu = () => {
-        mobileNav?.classList.add('hidden');
-        openBtn?.setAttribute('aria-expanded', 'false');
+  const initNav = () => {
+    navAbort?.abort();
+    navAbort = new AbortController();
+    const { signal } = navAbort;
+
+    const toggleBtn = document.getElementById("nav-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("nav-icon-open");
+    const iconClose = document.getElementById("nav-icon-close");
+
+    const setMenuState = (open: boolean) => {
+      mobileMenu?.classList.toggle("hidden", !open);
+      iconOpen?.classList.toggle("hidden", open);
+      iconClose?.classList.toggle("hidden", !open);
+      toggleBtn?.setAttribute("aria-expanded", String(open));
+      toggleBtn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
 
-    openBtn?.addEventListener("click", () => {
-        mobileNav?.classList.remove('hidden');
-        openBtn.setAttribute('aria-expanded', 'true');
+    toggleBtn?.addEventListener(
+      "click",
+      () => {
+        const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+        setMenuState(!isOpen);
+      },
+      { signal }
+    );
+
+    mobileMenu?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuState(false), { signal });
     });
 
-    closeBtn?.addEventListener("click", closeMenu);
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape" && toggleBtn?.getAttribute("aria-expanded") === "true") {
+          setMenuState(false);
+          toggleBtn.focus();
+        }
+      },
+      { signal }
+    );
+  };
 
-    mobileNav?.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMenu();
-    });
+  document.addEventListener("astro:page-load", initNav);
 </script>

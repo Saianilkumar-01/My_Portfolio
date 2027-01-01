@@ -1,27 +1,25 @@
 ---
-// layout
 import Layout from "../layouts/Layout.astro";
-
-// components
-import Container from "../components/elements/Container.astro";
-import Heading from "../components/elements/Heading.astro";
-import Text from "../components/elements/Text.astro";
-import Link from "../components/elements/Link.astro";
 ---
 
 <Layout
-    title="Page Not Found"
-    description="The requested page could not be found."
-    noindex={true}
+  title="Page Not Found"
+  description="The requested page could not be found."
+  noindex={true}
 >
-    <Container variant={'xl'} class="text-center flex items-center animate-fade-up">
-        <div class="flex flex-col gap-4">
-            <Heading tagName="h1" tagSize="h1">Page Not Found</Heading>
-            <Text variant={'xl'} class="text-base-900">
-                Oops! It seems the page you are trying to access does not exist.
-            </Text>
-        </div>
-
-        <Link variant={'button'} href="/">Go back to the homepage</Link>
-    </Container>
+  <section class="mx-auto max-w-5xl px-5 py-24 sm:px-8 flex flex-col items-start gap-5">
+    <p class="text-sm font-medium text-accent-light">404</p>
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-text">
+      Page Not Found
+    </h1>
+    <p class="text-base text-muted max-w-md">
+      The page you are looking for does not exist or has been moved.
+    </p>
+    <a
+      href="/"
+      class="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+    >
+      Back to Home
+    </a>
+  </section>
 </Layout>

@@ -1,47 +1,72 @@
 ---
-// stylesheet
 import "../styles/global.css";
-
-// components
 import BaseHead from "../components/global/BaseHead.astro";
-import Wrapper from "../components/global/Wrapper.astro";
-import NavBar from "../components/global/Navigation.astro";
+import Navigation from "../components/global/Navigation.astro";
 import Footer from "../components/global/Footer.astro";
 
-// assets
-import bg from "../assets/images/bg.jpg";
-import { getImage } from "astro:assets";
-const backgroundImage = await getImage({src: bg, format:'jpg'})
-
-// props
-const {title, description, titleTemplate, siteName, ogImage, twitterSite, themeColor, locale, ...seoProps } = Astro.props;
+const {
+  title,
+  description,
+  titleTemplate,
+  siteName,
+  ogImage,
+  ogImageAlt,
+  themeColor,
+  locale,
+  ...seoProps
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-	<BaseHead 
-		title={title}
-      	description={description}
-      	titleTemplate={titleTemplate}
-    	siteName={siteName}
-      	ogImage={ogImage}
-      	twitterSite={twitterSite}
-      	themeColor={themeColor}
-      	locale={locale}
-      	{...seoProps}
-	/>
-	<body style=`background-image: url(${backgroundImage.src})` class="bg-cover bg-center bg-no-repeat bg-fixed  box-border">
-		<!-- Background noise effect -->
-		<div class="noise-[67,22,25] fixed inset-0 pointer-events-none"></div>
-		<!-- Wrapper component to make sure all content on the website is above the noise filter background -->
-		<Wrapper>
-			<NavBar />
-			<main class="flex flex-col xl:gap-48 lg:gap-40 gap-28">
-				<slot />
-			</main>
-			<Footer />
-		</Wrapper>
-	</body>
+<html lang="en">
+  <BaseHead
+    title={title}
+    description={description}
+    titleTemplate={titleTemplate}
+    siteName={siteName}
+    ogImage={ogImage}
+    ogImageAlt={ogImageAlt}
+    themeColor={themeColor}
+    locale={locale}
+    {...seoProps}
+  />
+  <body class="min-h-screen flex flex-col bg-bg text-text font-sans selection:bg-accent/30 selection:text-text">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Navigation />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>
 
+<script>
+  let spotlightAbort: AbortController | null = null;
 
+  const initSpotlights = () => {
+    spotlightAbort?.abort();
+    spotlightAbort = new AbortController();
+    const { signal } = spotlightAbort;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    document.querySelectorAll<HTMLElement>(".spotlight-card").forEach((card) => {
+      card.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        },
+        { signal, passive: true }
+      );
+    });
+  };
+
+  document.addEventListener("astro:page-load", initSpotlights);
+</script>

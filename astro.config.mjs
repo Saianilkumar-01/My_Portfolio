@@ -8,16 +8,17 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Road Rage",
-      cssVariable: "--font-grunge",
-      fallbacks: ["system-ui"],
+      name: "Inter",
+      cssVariable: "--font-sans",
+      fallbacks: ["system-ui", "sans-serif"],
+      weights: [400, 500, 600, 700],
     },
     {
       provider: fontProviders.fontsource(),
       name: "JetBrains Mono",
       cssVariable: "--font-mono",
       fallbacks: ["monospace"],
-      weights: [400, 500, 600, 700, 800],
+      weights: [400, 500],
     },
   ],
   vite: {

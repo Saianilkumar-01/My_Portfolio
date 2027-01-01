@@ -1,51 +1,43 @@
 ---
-// components
-import Container from "../../elements/Container.astro";
-import ContainerBottom from "../../elements/ContainerBottom.astro";
-import Heading from "../../elements/Heading.astro";
-import Text from "../../elements/Text.astro";
-import Work from "../../elements/Work.astro";
-import Link from "../../elements/Link.astro";
-
-// content collections
 import { getCollection } from "astro:content";
+import Work from "../../elements/Work.astro";
+
 const allProjects = await getCollection("projects", ({ data }) => !data.isDraft);
 const featuredProjects = allProjects.filter((project) => project.data.isFeatured === true);
 ---
 
-<Container variant={'lg'} class="items-center animate-fade-up">
-    <Heading tagName="h2" tagSize="h2" class="text-center">
-        Projects
-    </Heading>
+{
+  featuredProjects.length > 0 && (
+    <section id="projects" class="mx-auto max-w-5xl px-5 py-16 sm:px-8 border-t border-border/70">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col gap-2">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text">
+            Projects
+          </h2>
+        </div>
+        <a
+          href="/projects"
+          class="text-sm font-medium text-accent-light hover:underline underline-offset-4"
+        >
+          All Projects &rarr;
+        </a>
+      </div>
 
-    {
-        featuredProjects.length > 0 ? (
-            <Container class="grid lg:grid-cols-2 grid-cols-1 gap-16">
-                {featuredProjects.map((project) => (
-                    <Work
-                        slug={project.data.slug}
-                        featuredImage={project.data.featuredImage}
-                        title={project.data.title}
-                        category={project.data.category}
-                        year={project.data.year}
-                        techStack={project.data.techStack}
-                    />
-                ))}
-            </Container>
-        ) : (
-            <div class="w-full flex flex-col gap-4">
-                <div class="p-8 border-3 border-base-900 bg-base-100/60 flex flex-col gap-4 text-center items-center">
-                    <Text variant={'xl'} class="text-base-900 uppercase">
-                        AI/ML &amp; Generative AI Projects Coming Soon
-                    </Text>
-                    <Text variant={'sm'} class="text-base-800 max-w-2xl">
-                        This section is structured to showcase Generative AI, Machine Learning, and Data Science builds with full architecture notes, tech stacks, screenshots, and repository links. New projects will be published in the next update.
-                    </Text>
-                </div>
-                <ContainerBottom />
-            </div>
-        )
-    }
-
-    <Link variant={'button'} href="/projects">View Projects</Link>
-</Container>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {featuredProjects.map((project) => (
+          <Work
+            slug={project.data.slug}
+            featuredImage={project.data.featuredImage}
+            title={project.data.title}
+            category={project.data.category}
+            year={project.data.year}
+            description={project.data.description}
+            techStack={project.data.techStack}
+            githubUrl={project.data.githubUrl}
+            liveDemoUrl={project.data.liveDemoUrl}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}

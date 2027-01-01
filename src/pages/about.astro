@@ -1,23 +1,81 @@
 ---
-// layout
 import Layout from "../layouts/Layout.astro";
-
-// components
-import Intro from "../components/sections/about/Intro.astro";
-import Education from "../components/sections/about/Education.astro";
-import CompetitiveProgramming from "../components/sections/home/CompetitiveProgramming.astro";
-import CertificationsLeadership from "../components/sections/home/CertificationsLeadership.astro";
-
-// data
-import { personalInfo } from "../data/portfolio";
+import { aboutContent, heroContent, personalInfo } from "../data/portfolio";
 ---
 
 <Layout
-    title="About"
-    description={`About ${personalInfo.name} — ${personalInfo.title}, Education, Certifications, Competitive Programming, and Leadership.`}
+  title="About"
+  description={`Background, engineering focus, and core computer science coursework of ${personalInfo.name}.`}
 >
-    <Intro />
-    <Education />
-    <CompetitiveProgramming />
-    <CertificationsLeadership />
+  <section class="mx-auto max-w-5xl px-5 pt-16 pb-12 sm:px-8 sm:pt-20">
+    <div class="flex flex-col gap-6 max-w-3xl">
+      <p class="text-sm font-medium text-accent-light">
+        {personalInfo.headline}
+      </p>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-text">
+        {aboutContent.title}
+      </h1>
+      <p class="text-lg leading-relaxed text-text/90">
+        {aboutContent.summary}
+      </p>
+      <div class="flex flex-col gap-4 text-base leading-relaxed text-muted">
+        {
+          aboutContent.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href={heroContent.primaryCta.href}
+          download={heroContent.primaryCta.download}
+          class="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+        >
+          Download Resume
+        </a>
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium text-text hover:border-accent/60 hover:bg-surface-hover transition-colors"
+        >
+          Contact
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 py-12 sm:px-8 border-t border-border/70">
+    <h2 class="text-2xl font-semibold tracking-tight text-text mb-6">
+      Focus Areas
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {
+        aboutContent.focusAreas.map((area) => (
+          <article class="rounded-xl border border-border bg-surface p-5 sm:p-6 flex flex-col gap-2.5 transition-colors duration-200 hover:border-accent/40">
+            <h3 class="text-base font-semibold text-text">
+              {area.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-muted">
+              {area.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 py-12 sm:px-8 border-t border-border/70">
+    <h2 class="text-2xl font-semibold tracking-tight text-text mb-4">
+      Core B.Tech CSE Coursework
+    </h2>
+    <ul class="flex flex-wrap gap-2.5">
+      {
+        aboutContent.coursework.map((course) => (
+          <li class="font-mono text-xs rounded-md border border-border bg-surface px-3 py-1.5 text-muted">
+            {course}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Layout>

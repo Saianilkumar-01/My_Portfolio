@@ -1,28 +1,33 @@
 ---
-// components
-import Container from "../../elements/Container.astro";
-import Heading from "../../elements/Heading.astro";
-import Dropdown from "../../elements/Dropdown.astro";
-import ContainerBottom from "../../elements/ContainerBottom.astro";
-
-// data
-import { skillCategories } from "../../../data/portfolio";
+import { skillGroups } from "../../../data/portfolio";
 ---
 
-<Container variant={'md'} id="skills" class="animate-fade-up">
-    <Heading tagName="h2" tagSize="h2" class="text-center">Technical Skills</Heading>
-    <div class="flex flex-col gap-4">
-        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900 bg-base-100/50">
-            {
-                skillCategories.map((skill, index) => (
-                    <Dropdown
-                        title={`${index + 1}. ${skill.category}`}
-                        text={skill.summary}
-                        items={skill.items}
-                    />
-                ))
-            }
-        </Container>
-        <ContainerBottom />
-    </div>
-</Container>
+<section id="skills" class="mx-auto max-w-5xl px-5 py-16 sm:px-8 border-t border-border/70">
+  <div class="flex flex-col gap-2 mb-8">
+    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text">
+      Skills
+    </h2>
+    <p class="text-sm text-muted">
+      Languages, AI/ML frameworks, full-stack systems, databases, architecture, and cloud tools.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {
+      skillGroups.map((group) => (
+        <div class="spotlight-card rounded-xl border border-border bg-surface p-5 sm:p-6 flex flex-col gap-4 hover:border-accent/50 hover:bg-surface-hover">
+          <h3 class="relative z-10 text-sm font-semibold text-text tracking-tight">
+            {group.category}
+          </h3>
+          <ul class="relative z-10 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li class="font-mono text-xs rounded-md border border-border bg-bg px-2.5 py-1 text-muted">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

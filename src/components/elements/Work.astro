@@ -1,36 +1,105 @@
 ---
-// assets
 import { Image } from "astro:assets";
-import symbol from "../../assets/ui/symbol.svg";
-import vinylT from "../../assets/work-card/vinyltexture.jpg";
-import vinylD from "../../assets/work-card/vinyldisk.png";
-import { getImage } from "astro:assets";
-import profilePlaceholder from "../../assets/images/profile-placeholder.svg";
+import type { ImageMetadata } from "astro";
 
-const vinylTexture = await getImage({ src: vinylT, format: "jpg" });
-const vinylDisk = await getImage({ src: vinylD, format: "png" });
+interface Props {
+  slug: string;
+  title: string;
+  category: string;
+  year: string;
+  description: string;
+  techStack: string[];
+  featuredImage?: ImageMetadata;
+  githubUrl?: string;
+  liveDemoUrl?: string;
+}
 
-// components
-import Text from "../elements/Text.astro";
-import Heading from "../elements/Heading.astro";
-
-// props
-const { slug, featuredImage, title, category, year, techStack = [] } = Astro.props;
-const coverImage = featuredImage ?? profilePlaceholder;
+const {
+  slug,
+  title,
+  category,
+  year,
+  description,
+  techStack = [],
+  featuredImage,
+  githubUrl,
+  liveDemoUrl,
+} = Astro.props;
 ---
 
-<div class="group lg:m-auto">
-    <a href={`/projects/${slug}`}>
-        <div class="relative xl:w-[350px] xl:h-[350px] lg:w-[300px] lg:h-[300px] md:w-[400px] md:h-[400px] sm:w-[250px] sm:h-[250px] w-[200px] h-[200px] overflow-visible mb-4">
-            <div class="absolute top-2 left-2 z-40 bg-base-900 border-2 border-base-100 px-3 py-0.5 flex items-center gap-2">
-                <Text variant={'lg'} class="text-base-100">{category}</Text>
-                <Image src={symbol} alt="UI Symbol" width={26} loading="lazy" />
-            </div>
-            <div style={`background-image: url(${vinylTexture.src})`} class="absolute inset-0 bg-cover opacity-40 z-30"></div>
-            <Image src={coverImage} alt={title} class="relative w-full h-full object-cover z-20" loading="lazy" width={400} />
-            <div style={`background-image: url(${vinylDisk.src})`} class="absolute top-0 -right-12 bg-cover z-0 xl:w-[350px] xl:h-[350px] lg:w-[300px] lg:h-[300px] md:w-[400px] md:h-[400px] sm:w-[250px] sm:h-[250px] w-[200px] h-[200px] transition-all duration-500 ease-in-out group-hover:-right-24 animate-spin"></div>
-        </div>
-        <Heading tagName="h3" tagSize="h4" class="group-hover:underline">{title}</Heading>
-        <Text variant={'md'}>{year}{techStack.length ? ` • ${techStack.slice(0, 3).join(" / ")}` : ""}</Text>
-    </a>
-</div>
+<article class="spotlight-card group flex flex-col justify-between rounded-xl border border-border bg-surface overflow-hidden hover:border-accent/50 hover:bg-surface-hover">
+  {
+    featuredImage && (
+      <a href={`/projects/${slug}`} class="block aspect-video w-full overflow-hidden border-b border-border bg-bg">
+        <Image
+          src={featuredImage}
+          alt={title}
+          width={800}
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+        />
+      </a>
+    )
+  }
+
+  <div class="relative z-10 flex flex-1 flex-col justify-between gap-5 p-6">
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-3 text-xs text-muted">
+        <span class="font-medium text-accent-light">{category}</span>
+        <span>{year}</span>
+      </div>
+
+      <h3 class="text-xl font-semibold tracking-tight text-text">
+        <a href={`/projects/${slug}`} class="hover:text-accent-light transition-colors">
+          {title}
+        </a>
+      </h3>
+
+      <p class="text-sm leading-relaxed text-muted">
+        {description}
+      </p>
+
+      {
+        techStack.length > 0 && (
+          <ul class="flex flex-wrap gap-2 pt-1">
+            {techStack.map((tech) => (
+              <li class="font-mono text-xs rounded-md border border-border bg-bg px-2.5 py-1 text-muted">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 border-t border-border/70 pt-4 text-sm font-medium">
+      <a href={`/projects/${slug}`} class="text-text hover:text-accent-light transition-colors">
+        Details &rarr;
+      </a>
+      {
+        githubUrl && (
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-muted hover:text-accent-light transition-colors"
+          >
+            GitHub
+          </a>
+        )
+      }
+      {
+        liveDemoUrl && (
+          <a
+            href={liveDemoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-muted hover:text-accent-light transition-colors"
+          >
+            Live Demo
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>
